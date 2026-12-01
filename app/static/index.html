@@ -3,61 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f3">
-  <title>ERICA 전공 제도 챗봇</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/chat.js" defer></script>
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="한양대학교 ERICA 학사 편람을 바탕으로 전공 제도에 답하고 근거를 안내합니다.">
+  <title>ERICA 전공 안내</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABCElEQVR4nOWaUQ6CMBBEh4lHodHr6EH1Ohr2LvoDCSLQQonslPcN5U2325QAIE615OL6+nzjD9jjkuxVeZFeG4ae5VMc6Fk+xYXe5WNOVJCfc6OK/JQjleTHXGd3IQWIEgLUQsuno3MuowLKEOKccgdo7ues+8PttU+AXPHhOGFlkOwKxB4cE2wyJ4J7zFqf0I6xNoh8ExPiEOIQ4hDiEOIQ4hDiEOIQ4hBHDBAyzy+uTqNNYoitjt+bBdiqCmGvF5qtBHI5ZhN7gighgC34JuUFa53LqEARAUxoGVnP9asCCiFs4PizhDyHsBG30R7wGMImnCab2FMIm3GZ3YU8hLCIg/zPHlDnA50gZxYAGtJSAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <script src="/static/chat.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="ERICA 전공 길잡이 홈">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span><strong>ERICA</strong><small>전공 길잡이</small></span>
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="ERICA 전공 안내 홈">
+        <span class="brand-mark" aria-hidden="true"><span class="book-icon"></span></span>
+        <span class="brand-text"><strong>ERICA</strong><span>전공 안내</span></span>
       </a>
-      <a class="handbook" href="https://yoorhi816.github.io/erica-academic-handbook/" target="_blank" rel="noopener noreferrer">학사 편람 <span aria-hidden="true">↗</span></a>
+      <a class="handbook" href="https://yoorhi816.github.io/erica-academic-handbook/" target="_blank" rel="noopener noreferrer">
+        학사 편람 <span class="external-icon" aria-hidden="true"></span>
+      </a>
     </div>
   </header>
-  <main class="shell">
-    <section class="intro">
-      <h1>ERICA 전공 제도 챗봇</h1>
-      <p>부전공, 다중전공 등 전공 제도를 질문하고 학사 편람에서 답변의 근거를 확인하세요.</p>
-    </section>
-    <div class="workspace">
-      <section class="panel question-panel" aria-labelledby="question-heading">
-        <h2 id="question-heading">어떤 제도가 궁금하세요?</h2>
-        <form id="question-form">
-          <label class="visually-hidden" for="question">전공 제도 질문</label>
-          <textarea id="question" maxlength="500" rows="3" placeholder="예: 부전공은 몇 개까지 신청할 수 있나요?" required></textarea>
-          <div class="form-actions">
-            <span>학번이나 성적은 입력하지 마세요.</span>
-            <button id="submit" type="submit">질문하기 <span aria-hidden="true">↑</span></button>
-          </div>
-        </form>
-        <div class="suggestions">
-          <h3>예시 질문</h3>
-          <button type="button">마이크로전공은 몇 학점을 이수해야 하나요?</button>
-          <button type="button">부전공은 몇 개까지 신청할 수 있나요?</button>
-          <button type="button">복수전공은 언제 신청할 수 있나요?</button>
-        </div>
-        <p id="mode" class="mode" hidden></p>
-      </section>
 
-      <section class="panel answer-panel" aria-labelledby="answer-heading">
-        <h2 id="answer-heading">편람 기반 답변</h2>
-        <div id="result" aria-live="polite">
-          <div class="empty">
-            <div class="empty-mark" aria-hidden="true">✦</div>
-            <p>질문을 입력하면 답변과 출처가 여기에 표시됩니다.</p>
-          </div>
+  <main class="workspace">
+    <section class="intro" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">전공 제도, <span>궁금한 게 있나요?</span></h1>
+      <p>한양대학교 ERICA 학사 편람에서<br class="mobile-break"> 답변과 근거를 함께 찾아드려요.</p>
+    </section>
+
+    <form id="question-form" novalidate>
+      <div class="composer">
+        <label class="visually-hidden" for="question">전공 제도 질문</label>
+        <textarea id="question" maxlength="500" rows="2" placeholder="예: 부전공은 몇 개까지 신청할 수 있나요?" aria-describedby="question-tip question-error" required></textarea>
+        <div class="composer-actions">
+          <span id="question-tip">학번이나 성적은 입력하지 마세요.</span>
+          <button id="submit" type="submit">
+            <span id="submit-label">질문하기</span><span class="send-icon" aria-hidden="true"></span>
+          </button>
         </div>
-        <div id="sources" class="sources" hidden>
-          <h3>답변 출처</h3>
-          <ol id="source-list"></ol>
-        </div>
+      </div>
+      <p id="question-error" class="form-error" role="alert" hidden>질문을 두 글자 이상 입력해 주세요.</p>
+    </form>
+
+    <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+    <section id="answer-panel" class="answer-panel" aria-labelledby="answer-heading" hidden>
+      <h2 id="answer-heading">편람 기반 답변</h2>
+      <div id="result"></div>
+      <section id="sources" class="sources" aria-labelledby="sources-heading" hidden>
+        <h3 id="sources-heading">답변 출처</h3>
+        <ol id="source-list"></ol>
       </section>
-    </div>
-    <footer>학기별 신청 기간과 최종 이수요건은 포털 공지나 소속 학과에서 확인하세요.</footer>
+    </section>
+
+    <section class="suggestions" aria-labelledby="suggestions-heading">
+      <h2 id="suggestions-heading">이런 질문을 해보세요</h2>
+      <div class="suggestions-grid">
+        <button type="button">마이크로전공은 몇 학점을 이수해야 하나요?</button>
+        <button type="button">부전공은 몇 개까지 신청할 수 있나요?</button>
+        <button type="button">복수전공은 언제 신청할 수 있나요?</button>
+      </div>
+    </section>
+    <p id="mode" class="mode" hidden></p>
   </main>
+
+  <footer class="site-footer">
+    <p>학기별 신청 일정과 최종 이수 요건은 포털 공지나 소속 학과에서 확인해 주세요.</p>
+  </footer>
 </body>
 </html>
